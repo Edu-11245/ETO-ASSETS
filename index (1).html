@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<title>Chain Rule — Challenge</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--paper:#fff;--ink:#18212f;--muted:#687386;--line:#e6e9ee;--blue:#315fd6;--blue-soft:#edf2ff;--green:#177245;--green-soft:#eaf7ef;--shadow:0 12px 36px rgba(28,43,68,.07)}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+body{min-height:100svh}
+button{font:inherit}
+.app{height:100svh;min-height:0;display:grid;grid-template-rows:54px minmax(0,1fr) 66px;max-width:1440px;margin:auto;padding:0 clamp(12px,2.2vw,30px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.brand{font-size:14px;font-weight:800;letter-spacing:.1px}.brand span{color:var(--blue);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.top-tools{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
+.progress{width:clamp(75px,14vw,170px);height:5px;border-radius:99px;background:#e7eaf0;overflow:hidden;direction:ltr}
+.progress i{display:block;height:100%;width:0;background:var(--blue);border-radius:inherit;transition:width .2s}
+.stage{min-height:0;display:grid;place-items:center;padding:clamp(12px,2.2vh,24px) 0}
+.slide{width:100%;max-width:1040px;max-height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.8vh,18px);animation:enter .18s ease}
+@keyframes enter{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.35px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,4.5vw,48px);line-height:1.22;font-weight:800}
+h2{font-size:clamp(21px,3vw,32px);line-height:1.3;font-weight:800}
+.sub{font-size:clamp(13px,1.5vw,16px);line-height:1.7;color:var(--muted)}
+.formula{direction:ltr;unicode-bidi:isolate;text-align:center;font-family:Arial,sans-serif;font-size:clamp(17px,2.4vw,25px);font-weight:700;line-height:1.55;overflow-wrap:anywhere;background:#f1f4f8;border:1px solid var(--line);border-radius:13px;padding:clamp(10px,1.7vh,17px) clamp(10px,2vw,22px);color:#1d2b40}
+.formula.answer{background:var(--green-soft);border-color:#d2eadb;color:#12643d}
+.formula.small{font-size:clamp(15px,2vw,21px)}
+.steps{display:grid;gap:clamp(7px,1.2vh,12px)}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:10px;min-height:42px;padding:clamp(7px,1.25vh,12px) clamp(9px,1.5vw,15px);border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+.n{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:800}
+.step p{font-size:clamp(12px,1.4vw,15px);line-height:1.55;color:#344054}
+.step .math{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:Arial,sans-serif;font-weight:700;font-size:clamp(15px,2vw,21px);line-height:1.45;color:#17263a;overflow-wrap:anywhere}
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rule-item{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(10px,1.8vh,16px);display:flex;flex-direction:column;gap:6px}
+.rule-item b{font-size:clamp(12px,1.5vw,15px)}
+.rule-item span{font-size:clamp(12px,1.4vw,14px);line-height:1.5;color:var(--muted)}
+.rule-item strong{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;text-align:left;font-size:clamp(15px,1.9vw,20px);color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:2px}
+.btn{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:10px 17px;font-size:13px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#b9c8e8;background:#f8faff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#264fbe}
+.btn.skip{background:var(--blue-soft);border-color:#dce5ff;color:var(--blue)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px}
+.quick-item .qno{flex:none;color:var(--muted);font-size:12px;font-weight:700}
+.quick-item .qmath{direction:ltr;unicode-bidi:isolate;text-align:left;font:700 clamp(14px,1.8vw,19px) Arial,sans-serif;color:var(--green);overflow-wrap:anywhere}
+.quick-item:last-child{grid-column:1/-1}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
+.bottom-left,.bottom-right{display:flex;align-items:center;gap:8px}
+.counter{font:700 12px Arial,sans-serif;color:var(--muted);direction:ltr;min-width:54px;text-align:center}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.compact{padding:8px 13px}
+@media(max-width:620px){
+ .app{grid-template-rows:46px minmax(0,1fr) 60px;padding-inline:12px}
+ .top-tools{gap:7px;font-size:11px}
+ .progress{width:62px}
+ .stage{padding:8px 0}
+ .slide{gap:10px}
+ .rule{gap:6px}
+ .rule-item{padding:9px 7px}
+ .step{grid-template-columns:25px minmax(0,1fr);gap:7px;padding:7px 8px}
+ .n{width:23px;height:23px;border-radius:7px}
+ .quick{gap:7px}
+ .quick-item{padding:8px 9px;gap:6px}
+ .btn{padding:9px 12px;font-size:12px}
+}
+@media(max-height:650px){
+ .app{grid-template-rows:42px minmax(0,1fr) 54px}
+ .stage{padding:5px 0}
+ .slide{gap:7px}
+ .step{min-height:35px;padding:5px 9px}
+ .formula{padding:7px 10px}
+ .rule-item{padding:8px}
+ .actions{margin-top:0}
+}
+@media(max-width:370px){
+ h1{font-size:25px}
+ .quick-item .qmath{font-size:13px}
+ .rule{grid-template-columns:1fr}
+ .rule-item{display:grid;grid-template-columns:75px 1fr;align-items:center}
+ .rule-item strong{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand">تحدّي <span>CHAIN RULE</span></div>
+  <div class="top-tools"><span id="section">ابدأ من هنا</span><div class="progress"><i id="bar"></i></div></div>
+</header>
+<main class="stage" id="stage" aria-live="polite"></main>
+<footer class="bottom">
+  <div class="bottom-left"><button class="btn compact" id="prev" type="button">السابق</button><span class="counter" id="counter">01 / 07</span><button class="btn compact primary" id="next" type="button">التالي</button></div>
+  <div class="bottom-right"><button class="btn compact skip" id="quick" type="button">الإجابات مباشرة</button></div>
+</footer>
+</div>
+<script>
+const slides=[
+{section:'ابدأ من هنا',html:`<div class="slide">
+  <div class="eyebrow">قبل ما تبدأ الحل</div>
+  <h1>تعمل إيه في كل مسألة؟</h1>
+  <p class="sub">امشِ بالترتيب ده، ومتنساش مشتقة اللي جوه.</p>
+  <div class="rule">
+    <div class="rule-item"><b>١. حدّد الخارج</b><span>القوة أو الضرب أو القسمة.</span><strong>OUTER</strong></div>
+    <div class="rule-item"><b>٢. اشتق الخارج</b><span>وسيّب التعبير الداخلي كما هو.</span><strong>KEEP INNER</strong></div>
+    <div class="rule-item"><b>٣. اشتق الداخل</b><span>واضرب المشتقتين في بعض.</span><strong>× INNER′</strong></div>
+  </div>
+  <div class="formula small">لو البداية ضرب → Product Rule &nbsp; · &nbsp; لو البداية قسمة → Quotient Rule</div>
+  <div class="actions"><button class="btn primary" data-go="1">ابدأ المسائل</button><button class="btn skip" data-go="6">تخطي وشوف الإجابات</button></div>
+</div>`},
+{section:'المسألة ١ من ٥',html:`<div class="slide">
+  <div class="eyebrow">المسألة ١ من ٥</div>
+  <h2>اشتق الدالة</h2>
+  <div class="formula">f(x) = ((x² + 1)² + 3)³</div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p>الخارج قوة 3، والداخل هو القوس كله. نشتق الخارج ونسيب الداخل.</p></div>
+    <div class="step"><span class="n">2</span><p class="math">f′(x) = 3((x² + 1)² + 3)² × 4x(x² + 1)</p></div>
+    <div class="step"><span class="n">3</span><p>مشتقة الداخل: <span class="math">2(x² + 1) × 2x = 4x(x² + 1)</span></p></div>
+  </div>
+  <div class="formula answer">f′(x) = 12x(x² + 1)((x² + 1)² + 3)²</div>
+</div>`},
+{section:'المسألة ٢ من ٥',html:`<div class="slide">
+  <div class="eyebrow">المسألة ٢ من ٥</div>
+  <h2>اشتق الجذر</h2>
+  <div class="formula">f(x) = √(x² + 2x + 5)</div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p>حوّل الجذر إلى قوة نصف.</p></div>
+    <div class="step"><span class="n">2</span><p class="math">f(x) = (x² + 2x + 5)¹ᐟ²</p></div>
+    <div class="step"><span class="n">3</span><p>اشتق الخارج واضرب في مشتقة الداخل: <span class="math">½(x² + 2x + 5)⁻¹ᐟ² × (2x + 2)</span></p></div>
+    <div class="step"><span class="n">4</span><p>اختصر النصف مع 2، وحوّل القوة السالبة إلى جذر في المقام.</p></div>
+  </div>
+  <div class="formula answer">f′(x) = (x + 1) / √(x² + 2x + 5)</div>
+</div>`},
+{section:'المسألة ٣ من ٥',html:`<div class="slide">
+  <div class="eyebrow">المسألة ٣ من ٥</div>
+  <h2>قوة خارج كسر</h2>
+  <div class="formula">f(x) = (x / (x − 1))²</div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p>اشتق القوة الخارجية، مع الاحتفاظ بالكسر كما هو.</p></div>
+    <div class="step"><span class="n">2</span><p class="math">f′(x) = 2 · x/(x − 1) · d/dx[x/(x − 1)]</p></div>
+    <div class="step"><span class="n">3</span><p>اشتق الكسر بقاعدة القسمة:</p></div>
+    <div class="step"><span class="n">4</span><p class="math">[(1)(x − 1) − x(1)] / (x − 1)² = −1/(x − 1)²</p></div>
+    <div class="step"><span class="n">5</span><p>اضرب الناتجين واجمع أسس المقام.</p></div>
+  </div>
+  <div class="formula answer">f′(x) = −2x / (x − 1)³</div>
+</div>`},
+{section:'المسألة ٤ من ٥',html:`<div class="slide">
+  <div class="eyebrow">المسألة ٤ من ٥</div>
+  <h2>ضرب ومعاه جذر</h2>
+  <div class="formula">f(x) = x² √(x² + 1)</div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p>ابدأ بقاعدة الضرب: مشتقة الأول × الثاني + الأول × مشتقة الثاني.</p></div>
+    <div class="step"><span class="n">2</span><p class="math">f′(x) = 2x√(x² + 1) + x² · d/dx[√(x² + 1)]</p></div>
+    <div class="step"><span class="n">3</span><p>مشتقة الجذر بقاعدة السلسلة: <span class="math">½(x² + 1)⁻¹ᐟ² × 2x = x/√(x² + 1)</span></p></div>
+    <div class="step"><span class="n">4</span><p class="math">f′(x) = 2x√(x² + 1) + x³/√(x² + 1)</p></div>
+    <div class="step"><span class="n">5</span><p>وحّد المقام واجمع الحدود: <span class="math">[2x(x² + 1) + x³] / √(x² + 1)</span></p></div>
+  </div>
+  <div class="formula answer">f′(x) = x(3x² + 2) / √(x² + 1)</div>
+</div>`},
+{section:'المسألة ٥ من ٥',html:`<div class="slide">
+  <div class="eyebrow">المسألة ٥ من ٥</div>
+  <h2>قوة وداخلها كسر</h2>
+  <div class="formula">f(x) = (1 + 1/x)⁴</div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p>اشتق الخارج: انزل 4، وخلي القوس للقوة 3.</p></div>
+    <div class="step"><span class="n">2</span><p class="math">4(1 + 1/x)³</p></div>
+    <div class="step"><span class="n">3</span><p>مشتقة الداخل: <span class="math">1 + x⁻¹ → 0 − x⁻² = −1/x²</span></p></div>
+    <div class="step"><span class="n">4</span><p>اضرب مشتقة الخارج في مشتقة الداخل.</p></div>
+  </div>
+  <div class="formula answer">f′(x) = −4(1 + 1/x)³ / x²</div>
+</div>`},
+{section:'الإجابات السريعة',html:`<div class="slide">
+  <div class="eyebrow">الإجابات النهائية</div>
+  <h2>الخمس مسائل في سطر لكل إجابة</h2>
+  <div class="quick">
+    <div class="quick-item"><span class="qno">01</span><span class="qmath">12x(x² + 1)((x² + 1)² + 3)²</span></div>
+    <div class="quick-item"><span class="qno">02</span><span class="qmath">(x + 1) / √(x² + 2x + 5)</span></div>
+    <div class="quick-item"><span class="qno">03</span><span class="qmath">−2x / (x − 1)³</span></div>
+    <div class="quick-item"><span class="qno">04</span><span class="qmath">x(3x² + 2) / √(x² + 1)</span></div>
+    <div class="quick-item"><span class="qno">05</span><span class="qmath">−4(1 + 1/x)³ / x²</span></div>
+  </div>
+  <div class="actions"><button class="btn primary" data-go="1">شوف خطوات الحل</button><button class="btn" data-go="0">القاعدة في البداية</button></div>
+</div>`}
+];
+let current=0;
+const stage=document.getElementById('stage');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+const quick=document.getElementById('quick');
+function show(index){
+ current=Math.max(0,Math.min(slides.length-1,index));
+ stage.innerHTML=slides[current].html;
+ document.getElementById('section').textContent=slides[current].section;
+ document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';
+ prev.disabled=current===0;
+ next.disabled=current===slides.length-1;
+ next.textContent=current===slides.length-1?'انتهى':'التالي';
+ quick.textContent=current===slides.length-1?'خطوات الحل':'الإجابات مباشرة';
+ quick.onclick=()=>show(current===slides.length-1?1:6);
+ stage.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>show(Number(button.dataset.go))));
+}
+prev.addEventListener('click',()=>show(current-1));
+next.addEventListener('click',()=>show(current+1));
+document.addEventListener('keydown',event=>{
+ if(event.key==='ArrowLeft'||event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();show(current+1)}
+ if(event.key==='PageUp'){event.preventDefault();show(current-1)}
+ if(event.key==='Home')show(0);
+ if(event.key==='End')show(6);
+});
+show(0);
+</script>
+</body>
+</html>
